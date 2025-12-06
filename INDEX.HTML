@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Weighbridge Slip - End to End</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Slip container -->
+  <div class="container" id="slipCard">
+    <h2>R. K WEIGH-BRIDGE</h2>
+    <h3>Jamda, W.singhbhum (833201) PH:8709441852</h3>
+
+    <div class="dashed-wide"></div>
+
+    <!-- TWO-COLUMN TOP FIELDS -->
+    <div class="two-col">
+      <div class="field">
+        <div class="lbl">RST NO</div>
+        <div class="sep">:</div>
+        <div class="val"><input id="rst" type="number" /></div>
+      </div>
+
+      <div class="field">
+        <div class="lbl">VEHICLE NO</div>
+        <div class="sep">:</div>
+        <div class="val"><input id="vehicle" type="text" /></div>
+      </div>
+
+      <div class="field">
+        <div class="lbl">CUSTOMER</div>
+        <div class="sep">:</div>
+        <div class="val"><input id="customer" type="text" /></div>
+      </div>
+
+      <div class="field">
+        <div class="lbl">MATERIAL</div>
+        <div class="sep">:</div>
+        <div class="val"><input id="material" type="text" /></div>
+      </div>
+
+      <div class="field">
+        <div class="lbl">COMMODITY</div>
+        <div class="sep">:</div>
+        <div class="val"><input id="contract" type="text" /></div>
+      </div>
+
+      <div class="field">
+        <div class="lbl">SOURCE</div>
+        <div class="sep">:</div>
+        <div class="val"><input id="source" type="text" /></div>
+      </div>
+
+      <div class="field">
+        <div class="lbl">MOBILE NO</div>
+        <div class="sep">:</div>
+        <div class="val"><input id="mobile" type="text" maxlength="15" /></div>
+      </div>
+    </div>
+
+    <div class="dashed-wide"></div>
+
+    <!-- WEIGHTS SECTION -->
+    <div class="weights">
+      <!-- GROSS -->
+      <div class="weight-row">
+        <div class="lab">GROSS WT.:</div>
+        <div style="flex:1"><input id="gross" type="number" min="0" step="0.01" /></div>
+      </div>
+
+      <div class="weight-row">
+        <div class="lab">Date:</div>
+        <div style="flex:1"><input id="grossDate" type="date" /></div>
+      </div>
+
+      <div class="weight-row">
+        <div class="lab">Time:</div>
+        <div style="flex:1"><input id="grossTime" type="time" /></div>
+      </div>
+    </div>
+
+    <div style="height:6px"></div>
+
+    <div class="weights">
+      <!-- TARE -->
+      <div class="weight-row">
+        <div class="lab">TARE WT.:</div>
+        <div style="flex:1"><input id="tare" type="number" min="0" step="0.01" /></div>
+      </div>
+
+      <div class="weight-row">
+        <div class="lab">Date:</div>
+        <div style="flex:1"><input id="tareDate" type="date" /></div>
+      </div>
+
+      <div class="weight-row">
+        <div class="lab">Time:</div>
+        <div style="flex:1"><input id="tareTime" type="time" /></div>
+      </div>
+    </div>
+
+    <!-- removed the extra dashed-wide here so NET appears directly after TARE -->
+
+    <!-- NET -->
+    <div class="net-block">
+      <div>
+        <div class="weight-row">
+          <div class="lab">NET WT.:</div>
+          <div style="flex:1"><input id="net" type="number" readonly /></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="weight-row">
+          <div class="lab">(NET WEIGHT IN WORD)</div>
+          <div style="flex:1"><input id="netWords" type="text" readonly /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashed-wide"></div>
+
+    <!-- CHARGES -->
+    <div class="charges-line">
+      <div style="flex:1; font-weight:700;">CHARGES (1): <input id="c1" type="number" min="0" step="0.01" style="width:120px; margin-left:8px;"></div>
+      <div style="flex:1; font-weight:700;">CHARGES (2): <input id="c2" type="number" min="0" step="0.01" style="width:120px; margin-left:8px;"></div>
+      <div style="flex:1; text-align:right; font-weight:700;">(total): Rs <input id="totalCharges" type="number" readonly style="width:120px; margin-left:8px;"></div>
+    </div>
+
+    <div style="height:10px"></div>
+
+    <!-- SIGNATURES -->
+    <div class="sign-row">
+      <div>
+        <div style="font-weight:700; margin-bottom:6px;">OPERATOR’S SIGNATURE :</div>
+        <div class="sign-line"><input id="opsign" type="text" style="width:100%; border:none; background:transparent; text-transform:uppercase;"></div>
+      </div>
+
+      <div>
+        <div style="font-weight:700; margin-bottom:6px;">CUSTOMER’S SIGNATURE :</div>
+        <div class="sign-line"><input id="custsign" type="text" style="width:100%; border:none; background:transparent; text-transform:uppercase;"></div>
+      </div>
+    </div>
+
+    <div class="dashed-wide"></div>
+
+    <div class="footer-welcome">WELCOME</div>
+
+    <div class="page-number">1</div>
+
+    <!-- Controls -->
+    <div class="buttons controls" style="margin-top:18px;">
+      <button id="saveBtn" title="Save slip locally">Save</button>
+      
+      <button id="printBtn" title="Print or Save as PDF">Print / PDF</button>
+      <button id="resetBtn" title="Clear inputs">Reset</button>
+      <button id="clearAllSavedBtn" title="Clear all saved slips">Clear Saved</button>
+    </div>
+  </div>
+
+  <!-- Saved slips panel -->
+  <div class="saved" id="savedPanel">
+    <h3>Saved Slips</h3>
+    <div id="savedList"></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

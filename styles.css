@@ -1,0 +1,202 @@
+/* styles.css — replace existing file with this to get the printed slip look */
+
+/* Page + print setup */
+@page {
+  size: A4;
+  margin: 18mm;
+}
+body {
+  margin: 0;
+  padding: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  font-family: "Courier New", Courier, monospace; /* monospace printed look */
+  color: #111;
+}
+
+/* Main slip card (centered, fixed width like the original) */
+.container {
+  width: 780px;               /* wider so spacing matches printed sample */
+  max-width: 95%;
+  box-sizing: border-box;
+  padding: 24px 28px;
+  border: none;               /* printed slip usually no box */
+  line-height: 1.2;
+  font-size: 14px;
+  letter-spacing: 0.6px;      /* little spacing for typewriter feel */
+}
+
+/* Headings centered with spaced letters like the sample */
+.container h2 {
+  text-align: center;
+  margin: 4px 0 2px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.container h3 {
+  text-align: center;
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* thin faint dotted line across like the scanned image */
+.dashed-wide {
+  border-top: 1px dashed #444;
+  margin: 12px 0;
+  width: 100%;
+}
+
+/* TWO-COLUMN TOP FIELDS container */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* left column & right column */
+  gap: 6px 18px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+/* each field is a small row of three parts: label, colon, value */
+.two-col .field {
+  display: grid;
+  grid-template-columns: 160px 12px 1fr; /* label, colon, input/value */
+  align-items: center;
+  column-gap: 6px;
+  margin: 6px 0;
+}
+
+/* left label style (monospace uppercase) */
+.two-col .lbl {
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #111;
+}
+
+/* the colon separator is centered vertically */
+.two-col .sep {
+  text-align: left;
+  font-weight: 700;
+}
+
+/* value area (input) aligned right to look like typed */
+.two-col .val {
+  text-align: left;
+}
+
+/* Inputs: remove default chrome outlines and make them flat like printed form */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"] {
+  width: 100%;
+  padding: 3px 6px;
+  border: none;
+  border-bottom: 1px solid #111;  /* thin underline to mimic form fill */
+  background: transparent;
+  box-sizing: border-box;
+  font-family: inherit; /* keep monospace */
+  font-size: 14px;
+  text-transform: uppercase; /* ensure text inputs are uppercase visually */
+}
+
+/* readonly fields (NET, words, totals) — show plain text look */
+input[readonly] {
+  border-bottom: 1px dashed #222;
+  color: #111;
+}
+
+/* For the section that spans full width (weights) use special grid layout */
+.weights {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* columns for GROSS / Date / Time */
+  gap: 6px 18px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* each weight row entry */
+.weight-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* Put labels on left and values on right, with unit text */
+.weight-row .lab {
+  width: 110px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* NET weight block bigger, with parenthesis text below */
+.net-block {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  align-items: center;
+}
+
+/* Charges line similar to scanned look */
+.charges-line {
+  margin-top: 14px;
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+/* signatures row with big gap */
+.sign-row {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Signature placeholder lines (dashed) */
+.sign-line {
+  width: 310px;
+  border-bottom: 1px dashed #444;
+  padding-bottom: 6px;
+}
+
+/* WELCOME center like sample */
+.footer-welcome {
+  text-align: center;
+  margin-top: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* page number centered bottom like scanned image */
+.page-number {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 12px;
+  color: #222;
+}
+
+/* Print-specific tweaks to ensure it matches scanned look */
+@media print {
+  body, .container { background: #fff; color:#000; }
+  input { border-bottom: 1px solid #000; }
+  .saved, button, .controls { display: none !important; }
+  .container { width: 100%; padding: 0; margin: 0; }
+} 
+
+
+
+
+
+
+
+
+
+
+
+
